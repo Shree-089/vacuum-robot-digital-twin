@@ -1,0 +1,586 @@
+<?xml version="1.0"?>
+<sdf version="1.6">
+  <world name="living_room">
+
+    <!-- ═══ LIGHTING ═══ -->
+    <light name="ceiling_light_center" type="point">
+      <pose>0 0 3.5 0 0 0</pose>
+      <diffuse>0.9 0.85 0.75 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+      <attenuation>
+        <range>15</range>
+        <constant>0.3</constant>
+        <linear>0.01</linear>
+        <quadratic>0.001</quadratic>
+      </attenuation>
+      <cast_shadows>true</cast_shadows>
+    </light>
+
+    <light name="ceiling_light_left" type="point">
+      <pose>-2 1.5 3.5 0 0 0</pose>
+      <diffuse>0.8 0.8 0.7 1</diffuse>
+      <specular>0.1 0.1 0.1 1</specular>
+      <attenuation>
+        <range>8</range>
+        <constant>0.4</constant>
+        <linear>0.02</linear>
+        <quadratic>0.002</quadratic>
+      </attenuation>
+      <cast_shadows>false</cast_shadows>
+    </light>
+
+    <!-- ═══ GROUND ═══ -->
+    <model name="floor">
+      <static>true</static>
+      <pose>0 0 0 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>6 5 0.05</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>6 5 0.05</size></box></geometry>
+          <material>
+            <ambient>0.85 0.78 0.65 1</ambient>
+            <diffuse>0.85 0.78 0.65 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- ═══ WALLS ═══ -->
+
+    <!-- North wall -->
+    <model name="wall_north">
+      <static>true</static>
+      <pose>0 2.5 0.25 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>6 0.15 0.5</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>6 0.15 0.5</size></box></geometry>
+          <material>
+            <ambient>0.95 0.93 0.88 1</ambient>
+            <diffuse>0.95 0.93 0.88 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- South wall -->
+    <model name="wall_south">
+      <static>true</static>
+      <pose>0 -2.5 0.25 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>6 0.15 0.5</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>6 0.15 0.5</size></box></geometry>
+          <material>
+            <ambient>0.95 0.93 0.88 1</ambient>
+            <diffuse>0.95 0.93 0.88 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- East wall -->
+    <model name="wall_east">
+      <static>true</static>
+      <pose>3.0 0 0.25 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.15 5 0.5</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.15 5 0.5</size></box></geometry>
+          <material>
+            <ambient>0.95 0.93 0.88 1</ambient>
+            <diffuse>0.95 0.93 0.88 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- West wall -->
+    <model name="wall_west">
+      <static>true</static>
+      <pose>-3.0 0 0.25 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.15 5 0.5</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.15 5 0.5</size></box></geometry>
+          <material>
+            <ambient>0.95 0.93 0.88 1</ambient>
+            <diffuse>0.95 0.93 0.88 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- ═══ SOFA ═══ -->
+    <!-- Sofa base -->
+    <model name="sofa_base">
+      <static>true</static>
+      <pose>0 1.8 0.225 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>2.0 0.85 0.45</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>2.0 0.85 0.45</size></box></geometry>
+          <material>
+            <ambient>0.35 0.25 0.55 1</ambient>
+            <diffuse>0.35 0.25 0.55 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Sofa back -->
+    <model name="sofa_back">
+      <static>true</static>
+      <pose>0 2.175 0.575 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>2.0 0.1 0.65</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>2.0 0.1 0.65</size></box></geometry>
+          <material>
+            <ambient>0.35 0.25 0.55 1</ambient>
+            <diffuse>0.35 0.25 0.55 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Sofa left armrest -->
+    <model name="sofa_arm_left">
+      <static>true</static>
+      <pose>-0.95 1.8 0.45 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.1 0.85 0.45</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.1 0.85 0.45</size></box></geometry>
+          <material>
+            <ambient>0.3 0.2 0.5 1</ambient>
+            <diffuse>0.3 0.2 0.5 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Sofa right armrest -->
+    <model name="sofa_arm_right">
+      <static>true</static>
+      <pose>0.95 1.8 0.45 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.1 0.85 0.45</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.1 0.85 0.45</size></box></geometry>
+          <material>
+            <ambient>0.3 0.2 0.5 1</ambient>
+            <diffuse>0.3 0.2 0.5 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- ═══ COFFEE TABLE ═══ -->
+    <!-- Table top -->
+    <model name="coffee_table_top">
+      <static>true</static>
+      <pose>0 0.5 0.4 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>1.2 0.6 0.05</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>1.2 0.6 0.05</size></box></geometry>
+          <material>
+            <ambient>0.4 0.25 0.1 1</ambient>
+            <diffuse>0.4 0.25 0.1 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Table leg front-left -->
+    <model name="coffee_leg_fl">
+      <static>true</static>
+      <pose>-0.55 0.25 0.2 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.05 0.05 0.4</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.05 0.05 0.4</size></box></geometry>
+          <material>
+            <ambient>0.3 0.18 0.08 1</ambient>
+            <diffuse>0.3 0.18 0.08 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Table leg front-right -->
+    <model name="coffee_leg_fr">
+      <static>true</static>
+      <pose>0.55 0.25 0.2 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.05 0.05 0.4</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.05 0.05 0.4</size></box></geometry>
+          <material>
+            <ambient>0.3 0.18 0.08 1</ambient>
+            <diffuse>0.3 0.18 0.08 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Table leg back-left -->
+    <model name="coffee_leg_bl">
+      <static>true</static>
+      <pose>-0.55 0.75 0.2 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.05 0.05 0.4</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.05 0.05 0.4</size></box></geometry>
+          <material>
+            <ambient>0.3 0.18 0.08 1</ambient>
+            <diffuse>0.3 0.18 0.08 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Table leg back-right -->
+    <model name="coffee_leg_br">
+      <static>true</static>
+      <pose>0.55 0.75 0.2 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.05 0.05 0.4</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.05 0.05 0.4</size></box></geometry>
+          <material>
+            <ambient>0.3 0.18 0.08 1</ambient>
+            <diffuse>0.3 0.18 0.08 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- ═══ TV UNIT ═══ -->
+    <!-- TV stand/cabinet -->
+    <model name="tv_unit">
+      <static>true</static>
+      <pose>0 -2.1 0.3 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>1.8 0.45 0.6</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>1.8 0.45 0.6</size></box></geometry>
+          <material>
+            <ambient>0.15 0.12 0.1 1</ambient>
+            <diffuse>0.15 0.12 0.1 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- TV screen -->
+    <model name="tv_screen">
+      <static>true</static>
+      <pose>0 -2.3 1.2 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>1.4 0.08 0.8</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>1.4 0.08 0.8</size></box></geometry>
+          <material>
+            <ambient>0.05 0.05 0.05 1</ambient>
+            <diffuse>0.05 0.05 0.05 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- ═══ ARMCHAIR ═══ -->
+    <!-- Chair seat -->
+    <model name="armchair_seat">
+      <static>true</static>
+      <pose>-2.2 0.5 0.25 0 0 0.4</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.75 0.75 0.4</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.75 0.75 0.4</size></box></geometry>
+          <material>
+            <ambient>0.7 0.35 0.15 1</ambient>
+            <diffuse>0.7 0.35 0.15 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Chair back -->
+    <model name="armchair_back">
+      <static>true</static>
+      <pose>-2.45 0.65 0.6 0 0 0.4</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.1 0.75 0.55</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.1 0.75 0.55</size></box></geometry>
+          <material>
+            <ambient>0.65 0.3 0.12 1</ambient>
+            <diffuse>0.65 0.3 0.12 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- ═══ SIDE TABLE ═══ -->
+    <model name="side_table">
+      <static>true</static>
+      <pose>-2.2 -0.4 0.35 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><cylinder><radius>0.25</radius><length>0.7</length></cylinder></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><cylinder><radius>0.25</radius><length>0.7</length></cylinder></geometry>
+          <material>
+            <ambient>0.4 0.25 0.1 1</ambient>
+            <diffuse>0.4 0.25 0.1 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- ═══ BOOKSHELF ═══ -->
+    <!-- Main body -->
+    <model name="bookshelf">
+      <static>true</static>
+      <pose>2.5 1.5 0.9 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.3 1.2 1.8</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.3 1.2 1.8</size></box></geometry>
+          <material>
+            <ambient>0.45 0.28 0.12 1</ambient>
+            <diffuse>0.45 0.28 0.12 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- ═══ FLOOR LAMP ═══ -->
+    <!-- Lamp base -->
+    <model name="lamp_base">
+      <static>true</static>
+      <pose>2.5 -1.8 0.1 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><cylinder><radius>0.15</radius><length>0.2</length></cylinder></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><cylinder><radius>0.15</radius><length>0.2</length></cylinder></geometry>
+          <material>
+            <ambient>0.6 0.5 0.3 1</ambient>
+            <diffuse>0.6 0.5 0.3 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Lamp pole -->
+    <model name="lamp_pole">
+      <static>true</static>
+      <pose>2.5 -1.8 0.9 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><cylinder><radius>0.03</radius><length>1.6</length></cylinder></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><cylinder><radius>0.03</radius><length>1.6</length></cylinder></geometry>
+          <material>
+            <ambient>0.7 0.6 0.4 1</ambient>
+            <diffuse>0.7 0.6 0.4 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Lamp shade -->
+    <model name="lamp_shade">
+      <static>true</static>
+      <pose>2.5 -1.8 1.75 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><cylinder><radius>0.2</radius><length>0.3</length></cylinder></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><cylinder><radius>0.2</radius><length>0.3</length></cylinder></geometry>
+          <material>
+            <ambient>0.95 0.9 0.75 1</ambient>
+            <diffuse>0.95 0.9 0.75 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- ═══ DINING TABLE (corner area) ═══ -->
+    <model name="dining_table">
+      <static>true</static>
+      <pose>1.8 -0.8 0.38 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.9 0.9 0.05</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.9 0.9 0.05</size></box></geometry>
+          <material>
+            <ambient>0.55 0.35 0.15 1</ambient>
+            <diffuse>0.55 0.35 0.15 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Dining table leg -->
+    <model name="dining_leg">
+      <static>true</static>
+      <pose>1.8 -0.8 0.19 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><cylinder><radius>0.04</radius><length>0.38</length></cylinder></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><cylinder><radius>0.04</radius><length>0.38</length></cylinder></geometry>
+          <material>
+            <ambient>0.4 0.25 0.1 1</ambient>
+            <diffuse>0.4 0.25 0.1 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- ═══ PLANT POT ═══ -->
+    <model name="plant_pot">
+      <static>true</static>
+      <pose>-2.7 -2.0 0.2 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><cylinder><radius>0.18</radius><length>0.4</length></cylinder></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><cylinder><radius>0.18</radius><length>0.4</length></cylinder></geometry>
+          <material>
+            <ambient>0.3 0.5 0.2 1</ambient>
+            <diffuse>0.3 0.5 0.2 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- ═══ RUG (visual only, flat on floor) ═══ -->
+    <model name="rug">
+      <static>true</static>
+      <pose>0 0.3 0.026 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>2.5 1.8 0.02</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>2.5 1.8 0.02</size></box></geometry>
+          <material>
+            <ambient>0.6 0.2 0.2 1</ambient>
+            <diffuse>0.6 0.2 0.2 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- ═══ DYNAMIC OBSTACLES (things that can be moved) ═══ -->
+
+    <!-- Shoe (small obstacle on floor) -->
+    <model name="shoe">
+      <static>true</static>
+      <pose>-0.8 -0.8 0.05 0 0 0.5</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.28 0.1 0.1</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.28 0.1 0.1</size></box></geometry>
+          <material>
+            <ambient>0.2 0.15 0.1 1</ambient>
+            <diffuse>0.2 0.15 0.1 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Small box/parcel on floor -->
+    <model name="parcel">
+      <static>true</static>
+      <pose>1.2 -1.2 0.15 0 0 0.3</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.35 0.25 0.3</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.35 0.25 0.3</size></box></geometry>
+          <material>
+            <ambient>0.75 0.65 0.4 1</ambient>
+            <diffuse>0.75 0.65 0.4 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- ═══ PHYSICS ═══ -->
+    <physics type="ode">
+      <real_time_update_rate>1000.0</real_time_update_rate>
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1</real_time_factor>
+      <ode>
+        <solver>
+          <type>quick</type>
+          <iters>150</iters>
+          <precon_iters>0</precon_iters>
+          <sor>1.400000</sor>
+        </solver>
+        <constraints>
+          <cfm>0.00001</cfm>
+          <erp>0.2</erp>
+          <contact_max_correcting_vel>2000.000000</contact_max_correcting_vel>
+          <contact_surface_layer>0.01000</contact_surface_layer>
+        </constraints>
+      </ode>
+    </physics>
+
+  </world>
+</sdf>
